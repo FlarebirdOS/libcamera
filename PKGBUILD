@@ -36,27 +36,27 @@ makedepends=(
 source=(git+https://git.libcamera.org/libcamera/libcamera.git#tag=v${pkgver})
 sha256sums=(488225254294ca9f181846aa5c4982fc0c1b522f686be619618eaa83b30daaf3)
 
-# prepare() {
-#     cd ${pkgbase}
-#
-#     # add version, so that utils/gen-version.sh may rely on it
-#     printf "%s\n" "$pkgver" > .tarball-version
-# }
-#
-# build() {
-#     cd ${pkgbase}
-#
-#     local meson_args=(
-#         -D v4l2=enabled
-#         -D tracing=disabled
-#         -D test=true
-#         -D documentation=disabled
-#     )
-#
-#     ${meson_options} "${meson_args[@]}"
-#
-#     ${meson_build}
-# }
+prepare() {
+    cd ${pkgbase}
+
+    # add version, so that utils/gen-version.sh may rely on it
+    printf "%s\n" "${pkgver}" > .tarball-version
+}
+
+build() {
+    cd ${pkgbase}
+
+    local meson_args=(
+        -D v4l2=enabled
+        -D tracing=disabled
+        -D test=true
+        -D documentation=disabled
+    )
+
+    ${meson_options} "${meson_args[@]}"
+
+    ${meson_build}
+}
 
 package_libcamera() {
     license=(
